@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordly - Interactive Dictionary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>📖 Wordly</h1>
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle Theme">Toggle Theme</button>
+        </header>
+
+        <form class="search-form" id="searchForm">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Search for a word..." 
+                required 
+                aria-label="Search for a word"
+            >
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+
+        <div id="loading" class="loading-spinner">Searching definitions...</div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <main id="resultSection" class="result-section">
+            <div class="word-header">
+                <div>
+                    <h2 id="wordTitle" class="word-title"></h2>
+                    <p id="wordPhonetic" class="phonetic"></p>
+                </div>
+                <button id="audioBtn" class="audio-btn" aria-label="Play pronunciation audio">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="meaningsContainer"></div>
+
+            <div id="synonymsWrapper" class="synonyms-container" style="display: none;">
+                <p class="synonyms-title">Synonyms:</p>
+                <div id="synonymsList" class="synonyms-list"></div>
+            </div>
+
+            <div class="source-info">
+                Source: <a id="sourceLink" class="source-link" href="#" target="_blank" rel="noopener"></a>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
